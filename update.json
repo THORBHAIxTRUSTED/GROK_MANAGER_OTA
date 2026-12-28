@@ -1,8 +1,8 @@
 {
   "packageName": "ai.x.grok",
-  "versionCode": 30004,
+  "versionCode": 30005,
   "versionName": "GK_V1",
-  "downloadUrl": "https://raw.githubusercontent.com/THORBHAIxTRUSTED/GROK_MANAGER_OTA/main/Manager-30004.apk",
-  "apkSha256": "7809990d29cc555911a657f993c0273de0a1187e0596de72ec7be0679449d8fd",
-  "changelog": "Check for updates from About. Download updates with visible progress, verify the APK and signing certificate, and approve installation in Android.\n"
+  "downloadUrl": "https://raw.githubusercontent.com/THORBHAIxTRUSTED/GROK_MANAGER_OTA/main/Manager-30005.apk",
+  "apkSha256": "4fdfb9329140c3bb87e2447fcd02cf749a8a1d1b2bcad5e832276cf0e685b536",
+  "changelog": "Updated login screen with grey background and dark golden text."
 }
