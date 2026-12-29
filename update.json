@@ -1,8 +1,9 @@
 {
   "packageName": "ai.x.grok",
-  "versionCode": 30006,
+  "versionCode": 30007,
   "versionName": "GK_V1",
-  "downloadUrl": "https://raw.githubusercontent.com/THORBHAIxTRUSTED/GROK_MANAGER_OTA/main/Manager-30006.apk",
-  "apkSha256": "914a0ca9fd0c5df24b5a6d02601b8ba6d742e76f3479317e071c8b7d76342937",
-  "changelog": " fixed some bugs."
+  "downloadUrl": "https://raw.githubusercontent.com/THORBHAIxTRUSTED/GROK_MANAGER_OTA/main/Manager-30007.apk",
+  "apkSha256": "9637d800b0f1402280218bef7e5a57cdf99208e3964445ff95b2d4238c08ac35",
+  "changelog": " 👺👺👺👺👺👺👺👺👺👺👺
+  FIXED GARUDA DEFENDER ZYGISK DETECTION AND ZYGISK DETECTOR"
 }
