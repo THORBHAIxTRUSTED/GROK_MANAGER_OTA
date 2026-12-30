@@ -1,8 +1,13 @@
 {
   "packageName": "ai.x.grok",
-  "versionCode": 30007,
+  "versionCode": 30023,
   "versionName": "GK_V1",
-  "downloadUrl": "https://raw.githubusercontent.com/THORBHAIxTRUSTED/GROK_MANAGER_OTA/main/Manager-30007.apk",
-  "apkSha256": "9637d800b0f1402280218bef7e5a57cdf99208e3964445ff95b2d4238c08ac35",
-  "changelog": " 👺👺👺👺👺👺👺👺👺👺👺\n  FIXED GARUDA DEFENDER ZYGISK DETECTION AND ZYGISK DETECTOR"
+  "downloadUrl": "https://raw.githubusercontent.com/THORBHAIxTRUSTED/GROK_MANAGER_OTA/main/Manager-300023.apk",
+  "apkSha256": "e9f612835818b46968e99eefc2e7d1b55ac865267f70f4ad73f06df12fb33a7f",
+  "changelog": " 👺👺👺👺👺👺👺👺👺👺👺\n 
+  FIXED GARUDA DEFENDER ZYGISK DETECTION 
+  BUT FOR IT :
+  DELETE THIS FILES (DATA/ADB/) & (DATA/LOCAL/TMP) in dono folder ke andr jo bhi files ho delete karo, TNEN
+  UNINSTALL THAT APP WHAT YOU USED FOR ROOT YOUR DEVICE (GHOSTLOCK,SESAME,ETC..)
+  AFTER IT CLEAR DATA OF GROK MANAGER AND SHIZUKU AND REBOOT YOU DEVICE , NOW CHECK GARUDA DETECTOR IF ITS NORMAL THEN AGAIN YOU DO ROOT , AND IF ITS NOT NORMAL THEN CONTACT YOUR RESELLER"
 }
