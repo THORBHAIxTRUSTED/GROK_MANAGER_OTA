@@ -1,0 +1,61 @@
+name: Publish GROK Manager OTA
+
+on:
+  workflow_call:
+    secrets:
+      OTA_PAGES_DEPLOY_KEY:
+        required: true
+
+jobs:
+  publish:
+    if: github.repository == 'THORBHAIxTRUSTED/GROK_MANAGER' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency: grok-manager-ota
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: manager
+          path: signed
+      - uses: actions/checkout@v4
+        with:
+          repository: THORBHAIxTRUSTED/GROK_MANAGER_OTA
+          ref: main
+          path: public
+          ssh-key: ${{ secrets.OTA_PAGES_DEPLOY_KEY }}
+      - name: Verify APK and publish update
+        shell: bash
+        run: |
+          set -euo pipefail
+          files=(signed/*.apk)
+          [[ ${#files[@]} == 1 && -f "${files[0]}" ]]
+          apk=${files[0]}
+          tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
+          "$tools/apksigner" verify "$apk"
+          package=$("$tools/aapt" dump badging "$apk" | sed -n '1p')
+          [[ "$package" == "package: name='ai.x.grok' "* ]]
+          code=$(cut -d"'" -f4 <<< "$package")
+          name=$(cut -d"'" -f6 <<< "$package")
+          [[ "$code" =~ ^[1-9][0-9]*$ && -n "$name" ]]
+          hash=$(sha256sum "$apk" | cut -d' ' -f1)
+          cd public
+          if [[ -f update.json ]]; then
+            previous=$(jq -er '.versionCode | tonumber' update.json)
+            if (( previous >= code )); then
+              echo "Already published version $previous. Skipping $code."
+              exit 0
+            fi
+          fi
+          file="Grok_Manager_$code.apk"
+          mkdir -p downloads
+          cp "../$apk" "downloads/$file"
+          base=https://raw.githubusercontent.com/THORBHAIxTRUSTED/GROK_MANAGER_OTA/main
+          jq -n --arg name "$name" --argjson code "$code" --arg hash "$hash" \
+            --arg url "$base/downloads/$file" --arg file "$file" \
+            '{packageName:"ai.x.grok", versionName:$name, versionCode:$code,
+              apkSha256:$hash, downloadUrl:$url, apkFileName:$file,
+              changelog:("GROK Manager " + $name), releaseDate:(now | strftime("%Y-%m-%d"))}' > update.json
+          git add -- update.json "downloads/$file"
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Publish GROK Manager $code"
+          git push origin HEAD:main
